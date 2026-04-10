@@ -95,4 +95,6 @@ class MimeTypes implements MimeTypesInterface
         return self::getType($path);
     }
 
-# -eof-
+}
+
+# -eof- #

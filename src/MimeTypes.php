@@ -23,7 +23,7 @@ class MimeTypes implements MimeTypesInterface
      */
     protected static array  $mime_types = [
         'mimes' => [
-            123 => 'application/vnd.lotus-1-2-3',
+            '123' => 'application/vnd.lotus-1-2-3',
             '3dml' => 'text/vnd.in3d.3dml',
             '3ds' => 'image/x-3ds',
             '3g2' => 'video/3gpp2',
@@ -76,6 +76,7 @@ class MimeTypes implements MimeTypesInterface
             'atx' => 'application/vnd.antix.game-component',
             'au' => 'audio/basic',
             'avi' => 'video/x-msvideo',
+            'avif' => 'image/avif',
             'aw' => 'application/applixware',
             'axd' => 'text/plain',
             'azf' => 'application/vnd.airzip.filesecure.azf',
@@ -339,6 +340,10 @@ class MimeTypes implements MimeTypesInterface
             'hal' => 'application/vnd.hal+xml',
             'hbci' => 'application/vnd.hbci',
             'hdf' => 'application/x-hdf',
+            'heic' => 'image/heic',
+            'heics' => 'image/heic-sequence',
+            'heif' => 'image/heif',
+            'heifs' => 'image/heif-sequence',
             'hh' => 'text/x-c',
             'hlp' => 'application/winhlp',
             'hpgl' => 'application/vnd.hp-hpgl',
@@ -402,6 +407,7 @@ class MimeTypes implements MimeTypesInterface
             'js' => 'text/javascript',
             'json' => 'application/json',
             'jsonml' => 'application/jsonml+json',
+            'jxl' => 'image/jxl',
             'kar' => 'audio/midi',
             'karbon' => 'application/vnd.kde.karbon',
             'kfo' => 'application/vnd.kde.kformula',
@@ -447,6 +453,8 @@ class MimeTypes implements MimeTypesInterface
             'm1v' => 'video/mpeg',
             'm21' => 'application/mp21',
             'm2a' => 'audio/mpeg',
+            'm2t' => 'video/mp2t',
+            'm2ts' => 'video/mp2t',
             'm2v' => 'video/mpeg',
             'm3a' => 'audio/mpeg',
             'm3u' => 'audio/x-mpegurl',
@@ -532,7 +540,7 @@ class MimeTypes implements MimeTypesInterface
             'msi' => 'application/x-msdownload',
             'msl' => 'application/vnd.mobius.msl',
             'msty' => 'application/vnd.muvee.style',
-            'mts' => 'model/vnd.mts',
+            'mts' => 'video/mp2t',
             'mus' => 'application/vnd.musician',
             'musicxml' => 'application/vnd.recordare.musicxml+xml',
             'mvb' => 'application/x-msmediaview',
@@ -794,6 +802,8 @@ class MimeTypes implements MimeTypesInterface
             'spq' => 'application/scvp-vp-request',
             'spx' => 'audio/ogg',
             'sql' => 'application/x-sql',
+            'sqlite' => 'application/vnd.sqlite3',
+            'sqlite3' => 'application/vnd.sqlite3',
             'src' => 'application/x-wais-source',
             'srt' => 'application/x-subrip',
             'sru' => 'application/sru+xml',
@@ -858,6 +868,7 @@ class MimeTypes implements MimeTypesInterface
             'tr' => 'text/troff',
             'tra' => 'application/vnd.trueapp',
             'trm' => 'application/x-msterminal',
+            'ts' => 'video/mp2t',
             'tsd' => 'application/timestamped-data',
             'tsv' => 'text/tab-separated-values',
             'ttc' => 'font/collection',
@@ -1458,6 +1469,7 @@ class MimeTypes implements MimeTypesInterface
             'application/vnd.solent.sdkm+xml' => 'sdkm',
             'application/vnd.spotfire.dxp' => 'dxp',
             'application/vnd.spotfire.sfs' => 'sfs',
+            'application/vnd.sqlite3' => 'sqlite',
             'application/vnd.stardivision.calc' => 'sdc',
             'application/vnd.stardivision.draw' => 'sda',
             'application/vnd.stardivision.impress' => 'sdd',
@@ -1696,12 +1708,18 @@ class MimeTypes implements MimeTypesInterface
             'font/ttf' => 'ttf',
             'font/woff' => 'woff',
             'font/woff2' => 'woff2',
+            'image/avif' => 'avif',
             'image/bmp' => 'bmp',
             'image/cgm' => 'cgm',
             'image/g3fax' => 'g3',
             'image/gif' => 'gif',
+            'image/heic' => 'heic',
+            'image/heic-sequence' => 'heics',
+            'image/heif' => 'heif',
+            'image/heif-sequence' => 'heifs',
             'image/ief' => 'ief',
             'image/jpeg' => 'jpg',
+            'image/jxl' => 'jxl',
             'image/ktx' => 'ktx',
             'image/png' => 'png',
             'image/prs.btif' => 'btif',
@@ -1750,7 +1768,6 @@ class MimeTypes implements MimeTypesInterface
             'model/vnd.dwf' => 'dwf',
             'model/vnd.gdl' => 'gdl',
             'model/vnd.gtw' => 'gtw',
-            'model/vnd.mts' => 'mts',
             'model/vnd.vtu' => 'vtu',
             'model/vrml' => 'wrl',
             'model/x3d+binary' => 'x3db',
@@ -1812,6 +1829,7 @@ class MimeTypes implements MimeTypesInterface
             'video/jpeg' => 'jpgv',
             'video/jpm' => 'jpm',
             'video/mj2' => 'mj2',
+            'video/mp2t' => 'ts',
             'video/mp4' => 'mp4',
             'video/mpeg' => 'mpeg',
             'video/ogg' => 'ogv',
@@ -1848,17 +1866,17 @@ class MimeTypes implements MimeTypesInterface
     ]
     ;
 
-    public static function getAllMimeTypes():array
+    public static function getAllMimeTypes(): array
     {
         return self::$mime_types['extensions'];
     }
 
-    public static function getAllExtensions():array
+    public static function getAllExtensions(): array
     {
         return self::$mime_types['mimes'];
     }
 
-    public static function fromType(string $mimetype):string
+    public static function fromType(string $mimetype): string
     {
         $mimetype = self::normalize($mimetype);
         return array_key_exists($mimetype, self::$mime_types['extensions'])

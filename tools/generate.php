@@ -125,7 +125,7 @@ $content = str_replace('%%array_mime_types%%', var_export_short($mapping, true),
 );*/
 file_put_contents(__DIR__ . '/export.php', $content);
 
-echo "\033[01;32mSuccessfully wrote " . __DIR__ . '/src/Mimetypes.php' . "\033[00m" . PHP_EOL;
+echo "\033[01;32mSuccessfully exported to " . __DIR__ . '/export.php' . "\033[00m" . PHP_EOL;
 
 // Done.
 echo PHP_EOL;
