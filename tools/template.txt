@@ -4,12 +4,14 @@ namespace Arris\Toolkit;
 
 /**
  * Provides mappings of file extensions to mimetypes.
-
+ *
  * @link https://svn.apache.org/repos/asf/httpd/httpd/branches/2.4.x/docs/conf/mime.types
  */
 class MimeTypes implements MimeTypesInterface
 {
     const GENERATED_AT = '%%generate_datetime%%';
+
+    const UNKNOWN_MIME_TYPE = 'application/octet-stream';
 
     /**
      * An associative array with extension => mimetype mappings.
@@ -19,20 +21,20 @@ class MimeTypes implements MimeTypesInterface
      * mimes:       EXT      -> MIMETYPE
      * extensions:  MIMETYPE -> EXT
      */
-    protected static array $mime_types = %%array_mime_types%%
+    protected static array  $mime_types = %%array_mime_types%%
     ;
 
-    public static function getAllMimeTypes():array
+    public static function getAllMimeTypes(): array
     {
         return self::$mime_types['extensions'];
     }
 
-    public static function getAllExtensions():array
+    public static function getAllExtensions(): array
     {
         return self::$mime_types['mimes'];
     }
 
-    public static function fromType(string $mimetype):string
+    public static function fromType(string $mimetype): string
     {
         $mimetype = self::normalize($mimetype);
         return array_key_exists($mimetype, self::$mime_types['extensions'])

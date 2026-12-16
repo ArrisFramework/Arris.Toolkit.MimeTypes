@@ -36,7 +36,7 @@ class MimeTypesTest extends TestCase {
      * @return void
      * @testdox get Extension for valid mimetype 'application/json'
      */
-    public function getGetExtension()
+    public function testGetExtension()
     {
         $this->assertEquals('json', MimeTypes::fromType('application/json'));
     }
@@ -54,7 +54,7 @@ class MimeTypesTest extends TestCase {
      * @return void
      * @testdox get Extension for valid mimetype 'image/jpeg'
      */
-    public function getGetExtensionJPEG()
+    public function testGetExtensionJPEG()
     {
         $this->assertEquals('jpg', MimeTypes::fromType('image/jpeg'));
     }
